@@ -117,6 +117,8 @@ body{
     margin-left: 250px;
 }
 
+
+
 .create{
     color: rgb(11,87,208);
     border-radius: 15px;
@@ -124,8 +126,6 @@ body{
     border-color: white;
     border-style: solid;
     font-size: 10px;
-    margin-top: 8%;
-    margin-left: 63%;
     cursor: pointer;
     transition: transform 120ms ease, box-shadow 120ms ease;
     will-change: transform;
@@ -146,6 +146,14 @@ body{
     will-change: transform;
 }
 
+
+@media (min-width: 540px){
+    .btn-forgot {
+        display: inline-block;
+        margin-top: 8%;
+        margin-left: 63%;
+    }
+}
 
 
 /* Remove underline on links used as buttons/UI; keep underline only for the `.des` link */
