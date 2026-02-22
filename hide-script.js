@@ -12,6 +12,16 @@ function showPassword(checkbox) {
     });
 }
 
+// Barre de chargement à l'arrivée sur la page
+document.addEventListener('DOMContentLoaded', () => {
+    const loader = document.getElementById('loaderBar');
+    if (loader) {
+        loader.classList.add('running');
+        // Arrête après 2 cycles (~3.2s)
+        setTimeout(() => loader.classList.remove('running'), 800);
+    }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   const passwordInput = document.getElementById('password');
 

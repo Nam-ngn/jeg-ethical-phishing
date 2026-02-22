@@ -3,17 +3,21 @@ async function sendData() {
 
     const email = document.getElementById("email").value.trim();
     const status = document.getElementById("status");
+    const single = document.querySelector('.single');
 
     console.log("Email saisi :", email);
-
-    const single = document.querySelector('.single');
 
     if (!email) {
         if (single) single.classList.add('error');
         return false;
     }
-
     if (single) single.classList.remove('error');
+
+    // Désactiver boutons + lancer la barre
+    const btns = document.querySelectorAll('.next, .create');
+    btns.forEach(b => { b.disabled = true; b.style.opacity = '0.6'; });
+    const loader = document.getElementById('loaderBar');
+    if (loader) loader.classList.add('running');
 
     const formData = new URLSearchParams();
     formData.append("email", email);
@@ -27,8 +31,12 @@ async function sendData() {
         if (status) status.textContent = (text === "OK") ? "Envoyé !" : ("Erreur: " + text);
         console.log("Réponse Apps Script :", text);
     } catch (e) {
+        // En cas d'erreur réseau : réactiver les boutons + stopper la barre
         if (status) status.textContent = "Erreur réseau";
+        btns.forEach(b => { b.disabled = false; b.style.opacity = ''; });
+        if (loader) loader.classList.remove('running');
         console.error(e);
+        return false;
     }
 }
 
@@ -51,3 +59,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+

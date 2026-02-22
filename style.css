@@ -213,7 +213,31 @@ a{
     outline-offset: 2px;
 }
 
-/* ===== MOBILE (≤540px) — PC inchangé ===== */
+/* ===== LOADER BAR ===== */
+.loader-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: #4a90d9;
+    border-radius: 0 2px 2px 0;
+    z-index: 9999;
+    display: none;
+    box-shadow: 0 0 8px rgba(74,144,217,0.6);
+}
+
+.loader-bar.running {
+    display: block;
+    animation: loaderMove 1.6s ease-in-out infinite;
+}
+
+@keyframes loaderMove {
+    0%   { left: 0;    width: 0;    opacity: 1; }
+    40%  { left: 0;    width: 30%;  opacity: 1; }
+    80%  { left: 40%;  width: 30%;  opacity: 1; }
+    100% { left: 70%;  width: 0;    opacity: 0; }
+}
 @media (max-width: 540px) {
     body {
         zoom: 1;
