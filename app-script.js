@@ -6,10 +6,14 @@ async function sendData() {
 
     console.log("Email saisi :", email);
 
+    const single = document.querySelector('.single');
+
     if (!email) {
-        if (status) status.textContent = "Champ requis";
-        return;
+        if (single) single.classList.add('error');
+        return false;
     }
+
+    if (single) single.classList.remove('error');
 
     const formData = new URLSearchParams();
     formData.append("email", email);
@@ -27,3 +31,23 @@ async function sendData() {
         console.error(e);
     }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const emailInput = document.getElementById('email');
+
+  // Supprime le popup natif du navigateur (requis + type email)
+  if (emailInput) {
+    emailInput.addEventListener('invalid', (e) => e.preventDefault());
+  }
+
+  // Entrée clavier → même comportement que le bouton Suivant
+  if (emailInput) {
+    emailInput.addEventListener('keydown', async (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const ok = await sendData();
+        if (ok !== false) window.location.href = 'account.html';
+      }
+    });
+  }
+});

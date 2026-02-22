@@ -107,6 +107,41 @@ p{
     color: #1f1f1f;
 }
 
+
+/* Error state */
+.error-msg {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    margin-left: 300px;
+    font-size: 8px;
+    color: #d93025;
+    font-family: Roboto, sans-serif;
+    background: transparent;
+}
+
+.single.error input {
+    border-color: #d93025;
+    border-width: 2px;
+    background: transparent;
+}
+
+.single.error input:focus {
+    border-color: #d93025;
+    color: #d93025;
+}
+
+.single.error input:focus ~ label{
+    color: #d93025;
+}
+
+
+.single.error + .error-msg {
+    display: flex;
+}
+
+
 body{
     zoom:150%;
 }    
@@ -233,6 +268,12 @@ a{
         margin-left: 0;
         margin-top: 20px;
     }
+
+    .error-msg {
+        margin-left: 0;
+        width: 100%;
+    }
+
 
     .forgot {
         margin-left: 0;

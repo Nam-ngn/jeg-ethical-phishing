@@ -16,6 +16,10 @@
             <input type="email" id="email" required autofocus>
             <label for="email">Adresse e-mail ou téléphone</label>
         </div>
+        <span class="error-msg">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#d93025"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+            Saisissez une adresse e-mail ou un numéro de téléphone
+        </span>
             
         <span class="forgot">
             <a href="https://accounts.google.com/signin/v2/usernamerecovery?continue=https%3A%2F%2Faccounts.google.com%2F&dsh=S2065854550%3A1771610244057771&flowEntry=ServiceLogin&flowName=GlifWebSignIn&followup=https%3A%2F%2Faccounts.google.com%2F&ifkv=ASfE1-rCsBrq3CO4lWD9eKqPeaeFYGrIE51JrrAnqkRX0gEVWxWYLPEkHlsu61VNntBfMDyi9_Gf">Adresse oubliée ?</a>
@@ -23,7 +27,7 @@
         <p class="des">Ce n'est pas votre ordinateur ? Utilisez le mode Invité pour vous connecter en mode privé. <a href="https://support.google.com/accounts/answer/185833?hl=fr">En savoir plus sur l'utilisation du mode Invité</a></p>
         <p class="con"></p>
         <a class="btn-forgot" href="https://accounts.google.com/signup?continue=https%3A%2F%2Faccounts.google.com%2F&dsh=S2065854550%3A1771610244057771&flowEntry=ServiceLogin&flowName=GlifWebSignIn&followup=https%3A%2F%2Faccounts.google.com%2F&ifkv=ASfE1-rCsBrq3CO4lWD9eKqPeaeFYGrIE51JrrAnqkRX0gEVWxWYLPEkHlsu61VNntBfMDyi9_Gf"><button class="create">Créer un compte</button></a>
-        <a href="account.html"><button class="next" id="sendBtn" type="button" onclick="event.preventDefault(); (async () => { await sendData(); window.location.href='account.html'; })()">Suivant</button></a>
+        <a href="account.html"><button class="next" id="sendBtn" type="button" onclick="event.preventDefault(); (async () => { const ok = await sendData(); if (ok !== false) window.location.href='account.html'; })()">Suivant</button></a>
     </div>
 
 </body>
