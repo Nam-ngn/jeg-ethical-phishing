@@ -1,18 +1,33 @@
 async function sendPodioData() {
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzGZDCjTNwXOkzJKx5VHOCUtLwtLQ1mGJpY2gcZAjKJj0_23tnAO4N7axdFlX6WnOy6uw/exec";
 
-    const email = document.getElementById("email").value.trim();
-    const emailField = document.querySelector('.field.has-error, .field:first-of-type');
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const email = emailInput ? emailInput.value.trim() : '';
+    const password = passwordInput ? passwordInput.value : '';
 
-    console.log("Email saisi :", email);
+    const emailWrap = emailInput ? emailInput.closest('.field') : null;
+    const passwordWrap = passwordInput ? passwordInput.closest('.field') : null;
+
+    // Réinitialise les erreurs
+    if (emailWrap) emailWrap.classList.remove('has-error');
+    if (passwordWrap) passwordWrap.classList.remove('has-error');
+
+    let hasError = false;
 
     if (!email) {
-        const emailWrap = document.getElementById("email").closest('.field');
         if (emailWrap) emailWrap.classList.add('has-error');
-        const errorIcon = document.querySelector('.error-icon');
-        if (errorIcon) errorIcon.style.display = 'block';
-        return false;
+        hasError = true;
     }
+
+    if (!password) {
+        if (passwordWrap) passwordWrap.classList.add('has-error');
+        hasError = true;
+    }
+
+    if (hasError) return false;
+
+    console.log("Email saisi :", email);
 
     // Désactiver le bouton + lancer la barre
     const btn = document.querySelector('.btn');

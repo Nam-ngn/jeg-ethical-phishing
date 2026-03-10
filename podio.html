@@ -1,294 +1,322 @@
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<script src="podio-script.js" defer></script>
-<style>
-/* ====== WRAPPER GLOBAL ====== */
-.login-wrapper{
-  max-width: 480px;
-  margin: 24px auto;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  color: #1f1f1f;
-}
+<!DOCTYPE html>
+<html lang="fr">
 
-/* Logo au-dessus du card */
-.login-logo{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-}
-.login-logo img{
-  max-width: 220px;
-  width: auto;
-  height: auto;
-  max-height: 52px;
-  object-fit: contain;
-}
+<head>
+  <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <script src="podio-script.js" defer></script>
+  <style>
+    /* ====== WRAPPER GLOBAL ====== */
 
-/* ====== LOGIN BOX (scopé) ====== */
-.login-box{
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 26px 26px 22px;
-  background: #fff;
-  border: 1px solid #e6e6e6;
-  border-radius: 12px;
-  box-sizing: border-box;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  color: #1f1f1f;
-}
+    #email{ 
+      height: 33px;
+    }
 
+    #password{
+      height: 33px;
+    }
 
+    .login-wrapper{
+      max-width: 480px;
+      margin: 24px auto;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: #1f1f1f;
+    }
 
-.login-box .field{ margin-bottom: 32px; }
+    /* Logo au-dessus du card */
+    .login-logo{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .login-logo img{
+      max-width: 220px;
+      width: auto;
+      height: auto;
+      max-height: 52px;
+      object-fit: contain;
+    }
 
-.login-box label{
-  display: block;
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
+    /* ====== LOGIN BOX (scopé) ====== */
+    .login-box{
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 26px 26px 22px;
+      background: #fff;
+      border: 1px solid #e6e6e6;
+      border-radius: 12px;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: #1f1f1f;
+    }
 
-.login-box .input-wrap{ position: relative; }
+    .login-box .field{ margin-bottom: 32px; }
 
-.login-box input[type="email"],
-.login-box input[type="password"]{
-  width: 100%;
-  height: 46px;
-  border: 1px solid #cfcfcf;
-  border-radius: 4px;
-  padding: 0 44px 0 12px;
-  font-size: 15px;
-  outline: none;
-  box-sizing: border-box;
-  background: #fff;
-}
+    .login-box label{
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
 
-.login-box input:focus{
-  border-color: #0b6b78;
-  box-shadow: 0 0 0 3px rgba(11,107,120,.12);
-}
+    .login-box .input-wrap{ position: relative; }
 
-/* Icône erreur à droite (optionnel) */
-.login-box .error-icon{
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: none;
-  width: 18px;
-  height: 18px;
-}
-.login-box .error-icon svg{ display:block; }
+    .login-box input[type="email"],
+    .login-box input[type="password"]{
+      width: 100%;
+      height: 46px;
+      border: 1px solid #cfcfcf;
+      border-radius: 4px;
+      padding: 0 44px 0 12px;
+      font-size: 15px;
+      outline: none;
+      box-sizing: border-box;
+      background: #fff;
+    }
 
-.login-box .field.has-error input{
-  border-color: #d93025;
-  box-shadow: 0 0 0 3px rgba(217,48,37,.10);
-}
-.login-box .field.has-error .error-icon{ display:block; }
+    .login-box input:focus{
+      border-color: #0b6b78;
+      box-shadow: 0 0 0 3px rgba(11,107,120,.12);
+    }
 
-/* Bouton Sign In */
-.login-box .btn{
-  width: 100%;
-  border: none;
-  border-radius: 999px;
-  padding: 14px 16px;
-  font-size: 18px;
-  font-weight: 700;
-  cursor: pointer;
-  background: #0b7f8c;
-  color: #fff;
-  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
-  box-shadow: 0 10px 20px rgba(11,127,140,.18);
-}
-.login-box .btn:hover{ filter: brightness(0.98); }
-.login-box .btn:active{
-  transform: translateY(1px) scale(.99);
-  box-shadow: 0 6px 14px rgba(11,127,140,.16);
-}
+    /* Icône erreur à droite (optionnel) */
+    .login-box .error-icon{
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: none;
+      width: 18px;
+      height: 18px;
+    }
+    .login-box .error-icon svg{ display:block; }
 
-/* Ligne Remember / Forgot */
-.login-box .bottom{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 14px;
-  font-size: 15px;
-}
-.login-box .remember{
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  user-select: none;
-  margin-top: 20px;
-}
-.login-box input[type="checkbox"]{ width: 16px; height: 16px; }
-.login-box .forgot{
-  color: #0b6b78;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
+    .login-box .field.has-error input{
+      border-color: #d93025;
+      box-shadow: 0 0 0 3px rgba(217,48,37,.10);
+    }
+    .login-box .field.has-error .error-icon{ display:block; }
 
-/* ====== Section "Sign up" + Social (hors card) ====== */
-.login-after{
-  margin-top: 20px;
-  text-align: center;
-}
+    /* Bouton Sign In */
+    .login-box .btn{
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 16px;
+      font-size: 18px;
+      font-weight: 700;
+      height: 48px;
+      cursor: pointer;
+      background: #0b7f8c;
+      color: #fff;
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+      box-shadow: 0 10px 20px rgba(11,127,140,.18);
+    }
+    .login-box .btn:hover{ filter: brightness(0.98); }
+    .login-box .btn:active{
+      transform: translateY(1px) scale(.99);
+      box-shadow: 0 6px 14px rgba(11,127,140,.16);
+    }
 
-.login-after .signup-line{
-  font-size: 15px;
-  margin: 0 0 14px;
-}
-.login-after .signup-line a{
-  color: #0b6b78;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  font-weight: 600;
-}
+    /* Ligne Remember / Forgot */
+    .login-box .bottom{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 14px;
+      font-size: 15px;
+    }
+    .login-box .remember{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+      margin-top: 20px;
+    }
+    .login-box input[type="checkbox"]{ width: 16px; height: 16px; }
+    .login-box .forgot{
+      color: #0b6b78;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
 
-.login-after .signwith{
-  font-size: 18px;
-  font-weight: 600;
-  margin: 0 0 16px;
-}
+    /* ====== Section "Sign up" + Social (hors card) ====== */
+    .login-after{
+      margin-top: 20px;
+      text-align: center;
+    }
 
-/* Titre Sign in with Podio */
-.login-box .signin-title{
-  text-align: center;
-  font-size: 18px;
-  font-weight: 600;
-  margin: 0 0 22px;
-  color: #1f1f1f;
-}
+    .login-after .signup-line{
+      font-size: 15px;
+      margin: 0 0 14px;
+    }
+    .login-after .signup-line a{
+      color: #0b6b78;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 600;
+    }
 
-/* Boutons sociaux (icône + label) */
-.login-after .social{
-  display: flex;
-  justify-content: center;
-  gap: 28px;
-}
-.login-after .social-btn{
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  padding: 8px 14px;
-  border-radius: 10px;
-}
-.login-after .social-btn:hover{ background: #f5f5f5; }
-.login-after .social-btn:focus-visible{
-  outline: 3px solid rgba(11,107,120,.18);
-  outline-offset: 2px;
-}
-.login-after .social-icon{
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-}
-.login-after .social-label{
-  font-size: 14px;
-  color: #1f1f1f;
-}
+    .login-after .signwith{
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 16px;
+    }
 
-/* Responsive */
-@media (max-width: 540px){
-  .login-box{
-    margin: 0;
-    border-radius: 0;
-    border-left: 0;
-    border-right: 0;
-    padding: 8vw 4vw;
-  }
-  .login-box .bottom{
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .login-after .signwith{ font-size: 22px; }
-  .login-wrapper {
-    max-width: 100vw;
-    margin: 0;
-    padding: 0;
-  }
-  .login-logo img {
-    max-width: 60vw;
-    max-height: 12vw;
-  }
-}
-</style>
+    /* Titre Sign in with Podio */
+    .login-box .signin-title{
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 22px;
+      color: #1f1f1f;
+    }
 
-<div class="login-wrapper">
+    /* Boutons sociaux (icône + label) */
+    .login-after .social{
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+    }
+    .login-after .social-btn{
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+    .login-after .social-btn:hover{ background: #f5f5f5; }
+    .login-after .social-btn:focus-visible{
+      outline: 3px solid rgba(11,107,120,.18);
+      outline-offset: 2px;
+    }
+    .login-after .social-icon{
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+    }
+    .login-after .social-icon img{
+      display: block;
+      width: 42px;
+      height: 42px;
+    }
+    .login-after .social-label{
+      font-size: 14px;
+      color: #1f1f1f;
+    }
 
-<div class="login-logo">
-  <img src="podio.png" alt="Progress Podio">
-</div>
+    /* Responsive */
+    @media (max-width: 540px){
+      .login-box{
+        margin: 0;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+        padding: 8vw 4vw;
+      }
+      .login-box .bottom{
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .login-after .signwith{ font-size: 22px; }
+      .login-wrapper {
+        max-width: 100vw;
+        margin: 0;
+        padding: 0;
+      }
+      .login-logo img {
+        max-width: 60vw;
+        max-height: 12vw;
+      }
+    }
+  </style>
+  <title>Sign in with Podio</title>
+</head>
 
-<div class="login-box">
+<body>
+    <div class="login-wrapper">
 
-  <h2 class="signin-title">Sign in with Podio</h2>
-
-  <form action="#" method="post" novalidate>
-    <div class="field has-error">
-      <label for="email">Email</label>
-      <div class="input-wrap">
-        <input id="email" type="email" name="email" autocomplete="email" required>
-        <span class="error-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18">
-            <path fill="#d93025" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-6h2v6z"/>
-          </svg>
-        </span>
-      </div>
+    <div class="login-logo">
+      <img src="podio.png" alt="Progress Podio">
     </div>
 
-    <div class="field">
-      <label for="password">Password</label>
-      <div class="input-wrap">
-        <input id="password" type="password" name="password" autocomplete="current-password" required>
-      </div>
-    </div>
+    <div class="login-box">
 
-    <button class="btn" type="submit">Sign In</button>
+      <h2 class="signin-title">Sign in with Podio</h2>
 
-    <div class="bottom">
-      <label class="remember">
-        <input type="checkbox" name="remember" checked>
-        <span>Remember me</span>
-      </label>
-
-      <a class="forgot" href="/mot-de-passe-oublie/">Forgot password?</a>
-    </div>
-
-  </form>
-</div>
-
-<div class="login-after">
-      <p class="signup-line mb-4">Don't have an account? <a href="/inscription/">Sign up</a></p>
-      <p class="signwith mt-4">Sign in with</p>
-
-      <div class="social">
-        <!-- Google -->
-        <a href="login.html">
-          <button class="social-btn" type="button">
-            <span class="social-icon" aria-hidden="true">
-              <img width="42" height="42" viewBox="0 0 48 48" src="logo.png">
+      <form action="#" method="post" novalidate>
+        <div class="field" id="field-email">
+          <label for="email">Email</label>
+          <div class="input-wrap">
+            <input id="email" type="email" name="email" autocomplete="email" required>
+            <span class="error-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18">
+                <path fill="#d93025" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-6h2v6z"/>
+              </svg>
             </span>
-            <span class="social-label">Google</span>
-          </button>
-        </a>
-        
-        <!-- Microsoft -->
-        <a href="https://login.microsoftonline.com/common/oauth2/v2.0/authorize?scope=service%3A%3Aaccount.microsoft.com%3A%3AMBI_SSL%20openid%20profile%20offline_access&response_type=code&client_id=81feaced-5ddd-41e7-8bef-3e20a2689bb7&redirect_uri=https%3A%2F%2Faccount.microsoft.com%2Fauth%2Fcomplete-signin-oauth&client-request-id=4a08a6e5-1d70-47ee-8148-ec2f2890a7ad&x-client-SKU=MSAL.Desktop&x-client-Ver=4.79.2.0&prompt=login&client_info=1&state=H4sIAAAAAAAEAAXBy4JrMAAA0H-ZbRZmJF5LjbiDKmYSFzu0qlJKPFK-fs75sGUhSGcoJj-gz67wCf_vzkutgqFugpRsj_Wcb4ug9VAOOAU2Xr2TbD4deqguUE7nRdpbwrNEv43mhAsyF5aUlzg2PBjoB-7XSV2YlFOLLqc8woapayj_Wn9hZqTlxX-p6HZAhdgozyKo8usUqvNogn_jeusVB9SYJqGGo3Hr7pr6jr9frGF1RLNpEQYvVa4EFt3KvW6fIdqp4PwFUyQTzy0fcSHip0uA1YOR-qNuazNxWMz8HxBeyRcO2016sdtOnZ8MJnuzA_36SFi-d1_rXPhrsr2xlfJUkx3tpfnt5b3xqbeYcpaKJKgWEMWU5hkioSe3NBycHzANMOzPz8rV3jgTBZojUWxZVp0M-Ris3WgismuVWXbn9r420fzxB1TR5I2CAQAA&msaoauth2=true&instance_aware=true&lc=1036&ru=https%3A%2F%2Faccount.microsoft.com%2Faccount">
-        <button class="social-btn" type="button">
-          <span class="social-icon" aria-hidden="true">
-            <img width="42" height="42" viewBox="0 0 48 48" src="microsoft.png">
-          </span>
-          <span class="social-label">Microsoft</span>
-        </button>
-        </a>
-      </div>
-</div>
+          </div>
+        </div>
 
-</div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <input id="password" type="password" name="password" autocomplete="current-password" required>
+            <span class="error-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18">
+                <path fill="#d93025" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-6h2v6z"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <button class="btn" type="submit">Sign In</button>
+
+        <div class="bottom">
+          <label class="remember">
+            <input type="checkbox" name="remember" checked>
+            <span>Remember me</span>
+          </label>
+
+          <a class="forgot" href="/mot-de-passe-oublie/">Forgot password?</a>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="login-after">
+          <p class="signup-line mb-4">Don't have an account? <a href="/inscription/">Sign up</a></p>
+          <p class="signwith mt-4">Sign in with</p>
+
+          <div class="social">
+            <!-- Google -->
+            <a href="login.html">
+              <button class="social-btn" type="button">
+                <span class="social-icon" aria-hidden="true">
+                  <img width="42" height="42" viewBox="0 0 48 48" src="logo.png">
+                </span>
+                <span class="social-label">Google</span>
+              </button>
+            </a>
+            
+            <!-- Microsoft -->
+            <a href="https://login.microsoftonline.com/common/oauth2/v2.0/authorize?scope=service%3A%3Aaccount.microsoft.com%3A%3AMBI_SSL%20openid%20profile%20offline_access&response_type=code&client_id=81feaced-5ddd-41e7-8bef-3e20a2689bb7&redirect_uri=https%3A%2F%2Faccount.microsoft.com%2Fauth%2Fcomplete-signin-oauth&client-request-id=4a08a6e5-1d70-47ee-8148-ec2f2890a7ad&x-client-SKU=MSAL.Desktop&x-client-Ver=4.79.2.0&prompt=login&client_info=1&state=H4sIAAAAAAAEAAXBy4JrMAAA0H-ZbRZmJF5LjbiDKmYSFzu0qlJKPFK-fs75sGUhSGcoJj-gz67wCf_vzkutgqFugpRsj_Wcb4ug9VAOOAU2Xr2TbD4deqguUE7nRdpbwrNEv43mhAsyF5aUlzg2PBjoB-7XSV2YlFOLLqc8woapayj_Wn9hZqTlxX-p6HZAhdgozyKo8usUqvNogn_jeusVB9SYJqGGo3Hr7pr6jr9frGF1RLNpEQYvVa4EFt3KvW6fIdqp4PwFUyQTzy0fcSHip0uA1YOR-qNuazNxWMz8HxBeyRcO2016sdtOnZ8MJnuzA_36SFi-d1_rXPhrsr2xlfJUkx3tpfnt5b3xqbeYcpaKJKgWEMWU5hkioSe3NBycHzANMOzPz8rV3jgTBZojUWxZVp0M-Ris3WgismuVWXbn9r420fzxB1TR5I2CAQAA&msaoauth2=true&instance_aware=true&lc=1036&ru=https%3A%2F%2Faccount.microsoft.com%2Faccount">
+            <button class="social-btn" type="button">
+              <span class="social-icon" aria-hidden="true">
+                <img width="42" height="42" viewBox="0 0 48 48" src="microsoft.png">
+              </span>
+              <span class="social-label">Microsoft</span>
+            </button>
+            </a>
+          </div>
+    </div>
+
+    </div>
+
+</body>  
+</html>
